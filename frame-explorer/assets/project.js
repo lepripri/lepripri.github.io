@@ -618,3 +618,20 @@ if (!(localStorage.lang == null || localStorage.lang == undefined)) {
         }
     };
 })(window);
+try{function isIOS() {
+  const ua = navigator.userAgent || '';
+  const platform = navigator.platform || '';
+
+  // iPhone, iPod, et anciens iPad
+  const isAppleMobile = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+
+  // iPadOS 13+ en mode bureau (se présente comme MacIntel avec support tactile)
+  const isIPadOSDesktopMode =
+    platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+
+  return isAppleMobile || isIPadOSDesktopMode;
+}
+if(isIOS()) {document.body.innerHTML = "frame explorer is not compatible for IOS"}
+} catch (e) {
+    console.log("OK: " + e);
+}
