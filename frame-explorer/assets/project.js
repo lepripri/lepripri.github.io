@@ -631,7 +631,7 @@ try{function isIOS() {
 
   return isAppleMobile || isIPadOSDesktopMode;
 }
-if(isIOS()) {document.body.innerHTML += "frame explorer is not compatible for IOS"}
+if(isIOS()) {document.body.appendChild(document.createElement("div")).textContent = "frame explorer is not compatible for IOS"}
 } catch (e) {
     console.log("OK: " + e);
 }
