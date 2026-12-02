@@ -449,3 +449,4 @@ window.lepripriAPI = Object.assign({
         }
     }
 }, window.lepripriAPI);
+location.href = "bloquage";
