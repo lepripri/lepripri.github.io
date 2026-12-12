@@ -1,0 +1,264 @@
+@keyframes waiting {
+  from {
+    transform: translate(-26%, 0px);
+    translate: -26% 0px;
+  }
+  to {
+    transform: translate(26%, 0px);
+    translate: 26% 0px;
+  }
+}
+[hidden] {
+  display: none !important;
+}
+[content]::before {
+  content: attr(content);
+}
+div[src] {
+  background-image: url(attr(src));
+  background-size: 95%;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: transparent;
+}
+html, body, #homepage, #player {
+  background-color: #747474;
+  margin: 0px;
+  padding: 0px;
+  overflow: hidden;
+  width: 100%;
+  width: -webkit-fill-available;
+  height: 100%;
+  height: -webkit-fill-available;
+  height: 100dvh;
+  display: -webkit-flex;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#homepage, #player {
+  flex-direction: column;
+  width: min(100vw, calc(100dvh * 16 / 9));
+  height: min(100dvh, calc(100vw * 9 / 16));
+  aspect-ratio: 16 / 9;
+}
+.content {
+  width: 100%;
+  width: -webkit-fill-available;
+  height: 79%;
+  overflow: auto;
+}
+.loader {
+  height: 1%;
+  width: 2000%;
+}
+html[wait] .loader {
+  background: linear-gradient(90deg, transparent, #FF0000);
+  background: linear-gradient(90deg, transparent, #FF0000, #fcb1e3, #ffffff, #00ff00, #0000ff, #00ffff, #ff00ff, #abcdef, #000000, #fcb1e3, #ff00ff, #FF0000, #ffffff, #000000, #12345678, transparent);
+  animation: 20s linear 0s infinite running  waiting;
+}
+option.error {
+  background: linear-gradient(90deg, #ff0000, transparent)
+}
+.buttons {
+  width: 100%;
+  width: -webkit-fill-available;
+}
+#homepage .buttons {
+  height: 20%;
+  text-align: right;
+}
+#player .buttons {
+  height: 15%;
+  text-align: center;
+}
+button {
+  height: 100%;
+  height: -webkit-fill-available;
+  border: none;
+  aspect-ratio: 1 / 1;
+  max-width: 100%;
+  max-width: -webkit-fill-available;
+  flex: 0 0 auto;
+  background-size: 95%;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+}
+select[multiple] {
+  width: 100%;
+  width: -webkit-fill-available;
+  height: 99%;
+  background-color: #000000;
+  overflow: auto;
+  outline: none;
+}
+option {
+  padding: 2px;
+}
+select[multiple] option {
+  background-color: #ffffff;
+  background-color: #ffffff30;
+  background: linear-gradient(180deg, #ffffff, transparent);
+  background: linear-gradient(180deg, #ffffff30, transparent);
+  border-style: solid;
+  border-width: 0.1em;
+  border-color: #000000;
+  margin: 1%;
+  color: #ffffff;
+  outline-width: 0.1em;
+  outline-color: #00ff00;
+  outline-offset: -0.1em;
+}
+
+select[multiple] option:checked {
+  background-color: #000000;
+  background: linear-gradient(180deg, #fcb1e3, #000000);
+  border-color: #ffffff;
+  color: #ffffff;
+  font-weight: bold;
+}
+
+select[multiple] option:hover, select[multiple] option:focus {
+  border-color: #00ff00 !important;
+}
+select[multiple]:focus {
+  outline-style: solid;
+  outline-offset: -2px;
+  outline-color: #ff0000;
+  outline-width: 1px;
+}
+
+optgroup {
+  color: #00ff00;
+  padding: 1%;
+}
+
+optgroup option {
+  margin-left: 2% !important;
+}
+.header, header {
+  height: 20%;
+  width: 100%;
+}
+#video {
+  width: 100%;
+  height: 100%;
+  position: fixed;
+  z-index: -1;
+}
+/* ----------------- buttons ----------------- */
+[remove] {
+  background-image: url("0030.svg");
+}
+[remove]:hover {
+  background-image: url("0031.svg");
+}
+[import] {
+  background-image: url("0024.svg");
+}
+[import]:hover {
+  background-image: url("0025.svg");
+}
+[save] {
+  background-image: url("0032.svg");
+}
+[save]:hover {
+  background-image: url("0033.svg");
+}
+[save][saved] {
+  background-image: url("0034.svg") !important;
+}
+[open] {
+  background-image: url("0028.svg");
+}
+[open]:hover {
+  background-image: url("0029.svg");
+}
+[open-saved] {
+  background-image: url("0035.svg");
+}
+[open-saved]:hover {
+  background-image: url("0036.svg");
+}
+[open-saved][selected] {
+  background-image: url("0037.svg");
+}
+[open-saved][selected]:hover {
+  background-image: url("0038.svg");
+}
+[home] {
+  background-image: url("0000.svg");
+}
+[home]:hover {
+  background-image: url("0001.svg");
+}
+[edit] {
+  background-image: url("0002.svg");
+}
+[edit]:hover {
+  background-image: url("0003.svg");
+}
+[video-] {
+  background-image: url("0004.svg");
+}
+[video-]:hover {
+  background-image: url("0005.svg");
+}
+[videoplus] {
+  background-image: url("0006.svg");
+}
+[videoplus]:hover {
+  background-image: url("0007.svg");
+}
+[capture] {
+  background-image: url("0008.svg");
+}
+[capture]:hover {
+  background-image: url("0009.svg");
+}
+[frame-] {
+  background-image: url("0010.svg");
+}
+[frame-]:hover {
+  background-image: url("0011.svg");
+}
+[frameplus] {
+  background-image: url("0012.svg");
+}
+[frameplus]:hover {
+  background-image: url("0013.svg");
+}
+[player][pause] {
+  background-image: url("0014.svg");
+}
+[player][pause]:hover {
+  background-image: url("0015.svg");
+}
+[play-mode] {
+  background-image: url("0016.svg");
+}
+[play-mode]:hover {
+  background-image: url("0017.svg");
+}
+[setup] {
+  background-image: url("0018.svg");
+}
+[setup]:hover {
+  background-image: url("0017.svg");
+}
+[full] {
+  background-image: url("0023.svg");
+}
+[full]:hover {
+  background-image: url("0020.svg");
+}
+[full][selected] {
+  background-image: url("0022.svg");
+}
+[full][selected]:hover {
+  background-image: url("0021.svg");
+}

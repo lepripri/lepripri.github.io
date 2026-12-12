@@ -1,3 +1,4 @@
+history.replaceState({opened: false}, "frame explorer")
 var wait = false, translation = {
     selected: {
         en_us: { text: "selected:", title: "" },
@@ -17,7 +18,7 @@ var wait = false, translation = {
     savedLangs: ["en_us", "en_uk", "fr"],
     currentLang: "en_us",
     translateToLang: function (lang) {
-        if (translation.savedLangs.includes(lang)) {
+        if (translation.savedLangs.indexOf(lang) !== -1) {
             translation.currentLang = lang;
             translation.push();
         }
@@ -28,6 +29,7 @@ if (!(localStorage.lang == null || localStorage.lang == undefined)) {
     translation.translateToLang(localStorage.lang);
 }
 (function (win) {
+  var video = 0;
   var isFullscreenEnabled = function () {
     if (typeof document.fullscreenElement !== "undefined") {
       return document.fullscreenElement !== null;
@@ -79,7 +81,7 @@ if (!(localStorage.lang == null || localStorage.lang == undefined)) {
                     var objectUrl = URL.createObjectURL(file);
                     opt.value = objectUrl;
                     opt.setAttribute("size", file.size);
-                    opt.setAttribute("last-modified", file.lastModified);
+                    opt.setAttribute("last-modified", file.lastModified || (file.lastModifiedDate ? file.lastModifiedDate.getTime() : 0));
                     opt.setAttribute("file-type", file.type);
                     opt.setAttribute("file-template-url", objectUrl);
                     opt.textContent = file.name;
@@ -92,6 +94,7 @@ if (!(localStorage.lang == null || localStorage.lang == undefined)) {
     }
 
     function openVideo(url, time) {
+        history.pushState({opened: true}, "frame explorer");
         wait = true;
         document.querySelector("#load").hidden = true;
 
@@ -362,11 +365,11 @@ if (!(localStorage.lang == null || localStorage.lang == undefined)) {
     b.hidden = true;
 
     // HTML Structure
-    a.innerHTML = '<div class="loadcontener"><select multiple="" id="loadedFiles"></select><div class="loadbuttons"><div class="loadbuttonscontener"><div><button id="remove"></button><button id="import"></button><button id="open">open</button></div><div id="selected">0</div></div></div><div class="waitload" style="translate: 0px -62px;"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="waitloader" version="1.1" width="959" height="10" viewBox="0,0,959,10" style="max-width: unset !important;"><defs><linearGradient x1="-11.75" y1="100" x2="138.25" y2="100" gradientUnits="userSpaceOnUse" id="color-1"><stop offset="0" stop-color="#ff0000" stop-opacity="0"></stop><stop offset="1" stop-color="#ff0000"></stop></linearGradient><linearGradient x1="312.75" y1="100" x2="139.25" y2="100" gradientUnits="userSpaceOnUse" id="color-2"><stop offset="0" stop-color="#ff0000" stop-opacity="0"></stop><stop offset="1" stop-color="#ff0000"></stop></linearGradient><linearGradient x1="-324.5" y1="100" x2="-174.5" y2="100" gradientUnits="userSpaceOnUse" id="color-3"><stop offset="0" stop-color="#ff0000" stop-opacity="0"></stop><stop offset="1" stop-color="#ff0000"></stop></linearGradient><linearGradient x1="0" y1="100" x2="-173.5" y2="100" gradientUnits="userSpaceOnUse" id="color-4"><stop offset="0" stop-color="#ff0000" stop-opacity="0"></stop><stop offset="1" stop-color="#ff0000"></stop></linearGradient><linearGradient x1="300" y1="100" x2="450" y2="100" gradientUnits="userSpaceOnUse" id="color-5"><stop offset="0" stop-color="#ff0000" stop-opacity="0"></stop><stop offset="1" stop-color="#ff0000"></stop></linearGradient><linearGradient x1="624.5" y1="100" x2="451" y2="100" gradientUnits="userSpaceOnUse" id="color-6"><stop offset="0" stop-color="#ff0000" stop-opacity="0"></stop><stop offset="1" stop-color="#ff0000"></stop></linearGradient></defs><g transform="translate(329.5,-95)"><g fill="none" stroke-width="10" stroke-linecap="round" stroke-miterlimit="10"><path d="M-11.75,100h150" stroke="url(#color-1)"></path><path d="M312.75,100h-173.5" stroke="url(#color-2)"></path><path d="M-324.5,100h150" stroke="url(#color-3)"></path><path d="M0,100h-173.5" stroke="url(#color-4)"></path><path d="M300,100h150" stroke="url(#color-5)"></path><path d="M624.5,100h-173.5" stroke="url(#color-6)"></path></g></g></svg></div></div>';
-    b.innerHTML = '<div class="appcontener"><input type="range" min="0" max="1" value="0"><video origine=""></video><div class="ui"><img home="" src="assets/0000.svg"><img write="" src="assets/0002.svg"><img video-="" src="assets/0004.svg"><img videoplus="" src="assets/0006.svg"><img capture="" src="assets/0008.svg"><img frame-="" src="assets/0010.svg"><img frameplus="" src="assets/0012.svg"><img player="" pause="" src="assets/0014.svg"><img play-mode="" src="assets/0016.svg"><img setup="" src="assets/0018.svg"><img full="" src="assets/0023.svg"></div></div></div>';
+    a.innerHTML = '<div class="loadcontener"><select multiple="" id="loadedFiles"></select><div class="loadbuttons"><div class="loadbuttonscontener"><div><button id="remove"></button><button id="import"></button><button id="open">open</button></div><div id="selected">0</div></div></div><div class="waitload" style="transform: translate(0px, -62px); -webkit-transform: translate(0px, -62px);translate: 0px -62px;"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="waitloader" version="1.1" width="959" height="10" viewBox="0,0,959,10" style="max-width: none !important;"><defs><linearGradient x1="-11.75" y1="100" x2="138.25" y2="100" gradientUnits="userSpaceOnUse" id="color-1"><stop offset="0" stop-color="#ff0000" stop-opacity="0"></stop><stop offset="1" stop-color="#ff0000"></stop></linearGradient><linearGradient x1="312.75" y1="100" x2="139.25" y2="100" gradientUnits="userSpaceOnUse" id="color-2"><stop offset="0" stop-color="#ff0000" stop-opacity="0"></stop><stop offset="1" stop-color="#ff0000"></stop></linearGradient><linearGradient x1="-324.5" y1="100" x2="-174.5" y2="100" gradientUnits="userSpaceOnUse" id="color-3"><stop offset="0" stop-color="#ff0000" stop-opacity="0"></stop><stop offset="1" stop-color="#ff0000"></stop></linearGradient><linearGradient x1="0" y1="100" x2="-173.5" y2="100" gradientUnits="userSpaceOnUse" id="color-4"><stop offset="0" stop-color="#ff0000" stop-opacity="0"></stop><stop offset="1" stop-color="#ff0000"></stop></linearGradient><linearGradient x1="300" y1="100" x2="450" y2="100" gradientUnits="userSpaceOnUse" id="color-5"><stop offset="0" stop-color="#ff0000" stop-opacity="0"></stop><stop offset="1" stop-color="#ff0000"></stop></linearGradient><linearGradient x1="624.5" y1="100" x2="451" y2="100" gradientUnits="userSpaceOnUse" id="color-6"><stop offset="0" stop-color="#ff0000" stop-opacity="0"></stop><stop offset="1" stop-color="#ff0000"></stop></linearGradient></defs><g transform="translate(329.5,-95)"><g fill="none" stroke-width="10" stroke-linecap="round" stroke-miterlimit="10"><path d="M-11.75,100h150" stroke="url(#color-1)"></path><path d="M312.75,100h-173.5" stroke="url(#color-2)"></path><path d="M-324.5,100h150" stroke="url(#color-3)"></path><path d="M0,100h-173.5" stroke="url(#color-4)"></path><path d="M300,100h150" stroke="url(#color-5)"></path><path d="M624.5,100h-173.5" stroke="url(#color-6)"></path></g></g></svg></div></div>';
+    b.innerHTML = '<div class="appcontener"><input type="range" min="0" max="1" value="0"><video origine=""></video><div class="ui"><img home="" src="assets/0000.svg"><img video-="" src="assets/0004.svg"><img videoplus="" src="assets/0006.svg"><img capture="" src="assets/0008.svg"><img frame-="" src="assets/0010.svg"><img frameplus="" src="assets/0012.svg"><img player="" pause="" src="assets/0014.svg"><img full="" src="assets/0023.svg"></div></div></div>';
 
     // CSS injection
-    c.innerHTML = '[hidden], .__web-inspector-hide-shortcut__ {display: none !important;} [content]::before {content: attr(content)} * {font-family: sans-serif;font-size: 20px;} select {background: none;border: none;overflow: auto;} .loadcontener {min-width: 460px;max-width: 460px;min-height: 270px;max-height: 270px;overflow: hidden;} .loadcontener * {max-width: 460px;max-height: 270px;} #loadedFiles {width: -webkit-fill-available;width: 100%;height: -webkit-fill-available;height: 100%;min-width: 460px;max-width: 460px;min-height: 270px;max-height: 270px; outline: none;} #loadedFiles option {background-color: #acacac;margin: 10px;padding-inline: 10px;} #loadedFiles option:hover {background-color: #ddd} #loadedFiles option:checked {background-color: #fff;} .loadbuttons {position: fixed;width: 100%;width: -webkit-fill-available;height: 40px;translate: 0px -40px;display: flex;flex-direction: row-reverse;background-color: #000;} .loadbuttonscontener {width: 100%;width: -webkit-fill-available;height: 100%;height: -webkit-fill-available;display: flex;flex-direction: row-reverse;justify-content: space-between;padding: 5px;} .loadbuttonscontener button {appearance: none;border-color: #fff;border-style: solid;border-width: 3px;background: #000;color: #fff;margin-inline-start: 5px;height: 100%;} .loadbuttonscontener button:hover {background-color: #8f8f8f;cursor: pointer;} #selected {display: flex;align-items: center;font-size: 20px;} #app {width: 100%;width: -webkit-fill-available;height: 100%;height: -webkit-fill-available;} .appcontener {width: 100%;width: -webkit-fill-available;height: 100%;height: -webkit-fill-available;} #app video[origine] {width: 100%;width: -webkit-fill-available;height: 100%;height: -webkit-fill-available;} .appcontener > .ui img {margin: 3px;} .appcontener > .ui {display: flex;align-items: center;justify-content: center;} input[type="range"] {width: 100%; width: -webkit-fill-available;} video {max-height: 80%;max-height: calc(100% - 75px);}';
+    c.innerHTML = '[hidden], .__web-inspector-hide-shortcut__ {display: none !important;} [content]::before {content: attr(content)} * {font-family: sans-serif;font-size: 20px;} select {background: none;border: none;overflow: auto;} .loadcontener {min-width: 460px;max-width: 460px;min-height: 270px;max-height: 270px;overflow: hidden;} .loadcontener * {max-width: 460px;max-height: 270px;} #loadedFiles {width: -webkit-fill-available;width: 100%;height: -webkit-fill-available;height: 100%;min-width: 460px;max-width: 460px;min-height: 270px;max-height: 270px; outline: none;} #loadedFiles option {background-color: #acacac;margin: 10px;padding-left: 10px; padding-right: 10px;} #loadedFiles option:hover {background-color: #ddd} #loadedFiles option:checked {background-color: #fff;} .loadbuttons {position: fixed;width: 100%;width: -webkit-fill-available;height: 40px;transform: translate(0px, -40px); -webkit-transform: translate(0px, -40px);translate: 0px -40px;display: flex;display: -webkit-flex;flex-direction: row-reverse;background-color: #000;} .loadbuttonscontener {width: 100%;width: -webkit-fill-available;height: 100%;height: -webkit-fill-available;display: flex;display: -webkit-flex;flex-direction: row-reverse;justify-content: space-between;padding: 5px;} .loadbuttonscontener button {appearance: none;border-color: #fff;border-style: solid;border-width: 3px;background: #000;color: #fff;margin-left: 5px;height: 100%;} .loadbuttonscontener button:hover {background-color: #8f8f8f;cursor: pointer;} #selected {display: flex;display: -webkit-flex;align-items: center;font-size: 20px;} #app {width: 100%;width: -webkit-fill-available;height: 100%;height: -webkit-fill-available;} .appcontener {width: 100%;width: -webkit-fill-available;height: 100%;height: -webkit-fill-available;} #app video[origine] {width: 100%;width: -webkit-fill-available;height: 100%;height: -webkit-fill-available;} .appcontener > .ui img {margin: 3px;} .appcontener > .ui {display: flex;display: -webkit-flex;align-items: center;justify-content: center;} input[type="range"] {width: 100%; width: -webkit-fill-available;} video {max-height: 80%;max-height: calc(100% - 75px);}';
 
     translation.push = function () {
         var lang = translation.currentLang;
@@ -429,7 +432,7 @@ if (!(localStorage.lang == null || localStorage.lang == undefined)) {
 
     var rotateWaitDiv = document.createElement("div");
     rotateWaitDiv.id = "rotateWait";
-    rotateWaitDiv.style.cssText = "position: fixed; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;";
+    rotateWaitDiv.style.cssText = "position: fixed; width: 100%; height: 100%; display: flex;display: -webkit-flex; align-items: center; justify-content: center;";
     rotateWaitDiv.appendChild(f);
     document.body.insertBefore(rotateWaitDiv, document.querySelector("#load"));
 
@@ -469,20 +472,24 @@ if (!(localStorage.lang == null || localStorage.lang == undefined)) {
 
     // Mettre à jour les éléments
     setInterval(function () {
+        if (!history.state || !history.state.opened) {
+          document.querySelector("#app").hidden = true;
+          document.querySelector("#load"). hidden = false;
+          document.querySelector("video").pause();
+        }
         var selectEl = document.querySelector("#loadedFiles");
         var selectedCountEl = document.querySelector("#selected");
         if (selectEl && selectedCountEl) {
-            selectedCountEl.textContent = selectEl.selectedOptions.length;
+          var selCount = 0;
+          for (var s = 0; s < selectEl.options.length; s++) {
+            if (selectEl.options[s].selected) selCount++;
+          }
+          selectedCountEl.textContent = selCount;
         }
         if (document.querySelector("img[home]:hover")) {
             document.querySelector("img[home]").src = "assets/0001.svg";
         } else {
             document.querySelector("img[home]").src = "assets/0000.svg";
-        }
-        if (document.querySelector("img[write]:hover")) {
-            document.querySelector("img[write]").src = "assets/0003.svg";
-        } else {
-            document.querySelector("img[write]").src = "assets/0002.svg";
         }
         if (document.querySelector("img[video-]:hover")) {
             document.querySelector("img[video-]").src = "assets/0005.svg";
@@ -514,16 +521,6 @@ if (!(localStorage.lang == null || localStorage.lang == undefined)) {
         } else {
             document.querySelector("img[player][pause]").src = "assets/0014.svg";
         }
-        if (document.querySelector("img[play-mode]:hover")) {
-            document.querySelector("img[play-mode]").src = "assets/0017.svg";
-        } else {
-            document.querySelector("img[play-mode]").src = "assets/0016.svg";
-        }
-        if (document.querySelector("img[setup]:hover")) {
-            document.querySelector("img[setup]").src = "assets/0017.svg";
-        } else {
-            document.querySelector("img[setup]").src = "assets/0018.svg";
-        }
         if (document.querySelector("img[full]:hover")) {
           if (isFullscreenEnabled()) {
             document.querySelector("img[full]").src = "assets/0021.svg";
@@ -543,9 +540,11 @@ if (!(localStorage.lang == null || localStorage.lang == undefined)) {
     }, 100);
 
     document.querySelector("#loadedFiles").ondblclick = function (e) {
-        var option = e.target.closest("option");
-        if (option && option.value && option.value !== "error") {
-            openVideo(option.value, 0);
+        var checkedOption = document.querySelector("#loadedFiles option:checked"),
+          options = Array.prototype.slice.call(document.querySelectorAll("#loadedFiles option"));
+          video = checkedOption ? options.indexOf(checkedOption) : -1;
+        if (checkedOption && checkedOption.value && checkedOption.value !== "error") {
+            openVideo(checkedOption.value, 0);
         }
     };
 
@@ -556,7 +555,9 @@ if (!(localStorage.lang == null || localStorage.lang == undefined)) {
         }
     };
     document.querySelector("button#open").onclick = function () {
-        var checkedOption = document.querySelector("#loadedFiles option:checked");
+        var checkedOption = document.querySelector("#loadedFiles option:checked"),
+          options = Array.prototype.slice.call(document.querySelectorAll("#loadedFiles option"));
+          video = checkedOption ? options.indexOf(checkedOption) : -1;
         if (checkedOption && checkedOption.value && checkedOption.value !== "error") {
             openVideo(checkedOption.value, 0);
         }
@@ -573,8 +574,26 @@ if (!(localStorage.lang == null || localStorage.lang == undefined)) {
 
     // gestions des boutons de l'UI
     document.querySelector("[home]").onclick = function () {
+        history.back();
         document.querySelector("#app").hidden = true;
         document.querySelector("#load"). hidden = false;
+        document.querySelector("video").pause();
+    }
+    document.querySelector("[video-]").onclick = function () {
+        var allNodeaSelct = document.querySelectorAll("#loadedFiles option");
+        video--;
+        if (video < 0) {
+          video = allNodeaSelct.length - 1;
+        }
+        openVideo(allNodeaSelct[video].getAttribute("value"), 0);
+    }
+    document.querySelector("[videoplus]").onclick = function () {
+        var allNodeaSelct = document.querySelectorAll("#loadedFiles option");
+        video++;
+        if (video > allNodeaSelct.length - 1) {
+          video = 0;
+        }
+        openVideo(allNodeaSelct[video].getAttribute("value"), 0);
     }
     document.querySelector("[capture]").onclick = function () {
         captureFrameToPng(document.querySelector("video"));
@@ -619,15 +638,15 @@ if (!(localStorage.lang == null || localStorage.lang == undefined)) {
     };
 })(window);
 try{function isIOS() {
-  const ua = navigator.userAgent || '';
-  const platform = navigator.platform || '';
+  var ua = navigator.userAgent || '';
+  var platform = navigator.platform || '';
 
   // iPhone, iPod, et anciens iPad
-  const isAppleMobile = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+  var isAppleMobile = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
 
   // iPadOS 13+ en mode bureau (se présente comme MacIntel avec support tactile)
-  const isIPadOSDesktopMode =
-    platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+  var isIPadOSDesktopMode =
+  platform === 'MacIntel' && navigator.maxTouchPoints > 1;
 
   return isAppleMobile || isIPadOSDesktopMode;
 }

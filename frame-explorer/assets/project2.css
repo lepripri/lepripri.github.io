@@ -1,0 +1,32 @@
+html {
+ background-color: #000;
+ color: #fff;
+ font-family: sans-serif;
+ font-size: 20px !important;
+ width: 100%;
+ width: -webkit-fill-available;
+ height: 100%;
+ height: -webkit-fill-available;
+}
+select {
+ scrollbar-width: thin;
+ scrollbar-color: #fff #ffffff white;
+}
+::-webkit-scrollbar {
+ appearance: none;
+ width: 3px;
+}
+::-webkit-scrollbar-button {
+ display: none;
+ width: 0px;
+ height: 0px;
+ max-height: 0px;
+ max-width: 0px;
+}
+::-webkit-scrollbar-thumb {
+ background-color: #fff;
+}
+#loadedFiles option.error {
+ background-color: #ff0000;
+ color: #000;
+}
